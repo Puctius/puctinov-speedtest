@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Performance HUD</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="perf-hud" class="glass-panel" style="display: none;">
+        <!-- Header -->
+        <header class="hud-header">
+            <div class="header-main">
+                <span class="header-icon">⚡</span>
+                <h2>PERFORMANCE</h2>
+            </div>
+            <span id="status-badge" class="status-badge state-idle">IDLE</span>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-container">
+            <!-- Current Speed -->
+            <div class="stat-item current-speed-container">
+                <span class="stat-label">CURRENT SPEED</span>
+                <div class="speed-value">
+                    <span id="current-speed">0</span>
+                    <span class="unit">KM/H</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Test Results Grid -->
+            <div class="results-grid">
+                <!-- 0-100 Time -->
+                <div class="result-card">
+                    <span class="card-label">0 - 100 KM/H</span>
+                    <span id="time-value" class="card-value font-mono">--s</span>
+                </div>
+                <!-- Top Speed -->
+                <div class="result-card">
+                    <span class="card-label">TOP SPEED</span>
+                    <span id="top-speed-value" class="card-value font-mono">--</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Theoretical Limits (Dyno) -->
+            <div class="benchmark-container">
+                <span class="stat-label">THEORETICAL LIMITS (DYNO)</span>
+                <div class="benchmark-grid">
+                    <div class="benchmark-item">
+                        <span class="benchmark-label">0-100:</span>
+                        <span id="bench-time" class="benchmark-value font-mono">--s</span>
+                    </div>
+                    <div class="benchmark-item">
+                        <span class="benchmark-label">Top Speed:</span>
+                        <span id="bench-speed" class="benchmark-value font-mono">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Helpful tooltip -->
+        <div class="hud-tooltip">
+            <p id="tooltip-text">Stop vehicle completely to start test.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
